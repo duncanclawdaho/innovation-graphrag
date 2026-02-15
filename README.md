@@ -19,6 +19,15 @@ make install
 make run
 ```
 
+Run tests:
+
+```bash
+cd /home/aljo/.openclaw/workspace/repos/innovation-graphrag
+make test
+# or directly:
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
 API docs: `http://localhost:8000/docs`
 
 ## Endpoints
