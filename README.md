@@ -32,11 +32,26 @@ API docs: `http://localhost:8000/docs`
 
 ## Endpoints
 - `GET /health`
-- `GET /opportunities/mock?query=battery`
+- `GET /opportunities/mock`
+- `POST /ingest/literature`
+- `POST /ingest/prior-art`
+- `POST /analysis/whitespace`
 
 Example:
 
 ```bash
 curl "http://localhost:8000/health"
-curl "http://localhost:8000/opportunities/mock?query=patent"
+curl "http://localhost:8000/opportunities/mock"
+
+curl -X POST "http://localhost:8000/ingest/literature" \
+  -H "Content-Type: application/json" \
+  -d '{"query":"solid-state battery","max_results":5}'
+
+curl -X POST "http://localhost:8000/ingest/prior-art" \
+  -H "Content-Type: application/json" \
+  -d '{"technology_area":"battery","assignee":"Acme","max_results":3}'
+
+curl -X POST "http://localhost:8000/analysis/whitespace" \
+  -H "Content-Type: application/json" \
+  -d '{"science_momentum":0.7,"patent_crowding":0.2,"translation_gap":0.6,"feasibility":0.5,"risk":0.2}'
 ```
