@@ -1,32 +1,33 @@
 # Innovation GraphRAG
 
-Minimal bootstrap implementation with modular pipeline components and a FastAPI app.
+Minimal bootstrap implementation for ingestion, extraction, retrieval, and analysis, plus a FastAPI service.
 
-## Included
-- `src/ingestion` – mock document loading
-- `src/extraction` – mock entity extraction
-- `src/retrieval` – simple keyword retrieval
-- `src/analysis` – mock opportunity generation
-- `src/app.py` – FastAPI app with health and mock opportunities endpoints
+## Project layout
+- `src/innovation_graphrag/ingestion` – source ingestion stub
+- `src/innovation_graphrag/extraction` – structured fact extraction stub
+- `src/innovation_graphrag/retrieval` – hybrid retrieval stub
+- `src/innovation_graphrag/analysis` – whitespace scoring logic
+- `src/innovation_graphrag/api/app.py` – FastAPI app
 
-## Quickstart
+## Run locally
 
 ```bash
 cd /home/aljo/.openclaw/workspace/repos/innovation-graphrag
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 make install
 make run
 ```
 
-API will be available at `http://localhost:8000`.
+API docs: `http://localhost:8000/docs`
 
 ## Endpoints
 - `GET /health`
-- `GET /opportunities/mock?query=paper`
+- `GET /opportunities/mock?query=battery`
 
 Example:
 
 ```bash
-curl 'http://localhost:8000/opportunities/mock?query=paper'
+curl "http://localhost:8000/health"
+curl "http://localhost:8000/opportunities/mock?query=patent"
 ```

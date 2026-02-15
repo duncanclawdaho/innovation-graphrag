@@ -1,10 +1,10 @@
 .PHONY: install run test
 
 install:
-	python -m pip install -e .
+	python3 -m pip install -e .
 
 run:
-	uvicorn app:app --app-dir src --reload --host 0.0.0.0 --port 8000
+	python3 -m uvicorn innovation_graphrag.api.app:app --app-dir src --reload --host 0.0.0.0 --port 8000
 
 test:
-	python -c "from app import app; print(app.title)"
+	python3 -c "from innovation_graphrag.api.app import app; print(app.title)"

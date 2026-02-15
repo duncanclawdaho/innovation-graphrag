@@ -19,8 +19,9 @@ def health() -> dict:
     return {"ok": True}
 
 
-@app.post("/opportunities/mock")
-def opportunities_mock(payload: MockOpportunityInput) -> dict:
+@app.get("/opportunities/mock")
+def opportunities_mock() -> dict:
+    payload = MockOpportunityInput()
     score = score_whitespace(
         payload.science_momentum,
         payload.patent_crowding,
