@@ -3,7 +3,7 @@
 Minimal bootstrap implementation for ingestion, extraction, retrieval, and analysis, plus a FastAPI service.
 
 ## Project layout
-- `src/innovation_graphrag/ingestion` – source ingestion stub
+- `src/innovation_graphrag/ingestion` – source ingestion + OpenAlex connector (`docs/OPENALEX_CONNECTOR.md`)
 - `src/innovation_graphrag/extraction` – structured fact extraction stub
 - `src/innovation_graphrag/retrieval` – hybrid retrieval stub
 - `src/innovation_graphrag/analysis` – whitespace scoring logic
