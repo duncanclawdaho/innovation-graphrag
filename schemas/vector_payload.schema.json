@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://innovation-graphrag.local/schemas/vector_payload.schema.json",
+  "title": "VectorPayload",
+  "description": "Metadata envelope for vectors stored across retrieval collections.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["collection", "metadata"],
+  "properties": {
+    "collection": {
+      "type": "string",
+      "enum": ["doc_chunks", "patent_claims", "entity_profiles"]
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "doc_id",
+        "chunk_id",
+        "doc_type",
+        "year",
+        "jurisdiction",
+        "cpc_codes",
+        "confidence",
+        "quality_tier"
+      ],
+      "properties": {
+        "doc_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chunk_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "doc_type": {
+          "type": "string",
+          "enum": ["paper", "patent"]
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1800,
+          "maximum": 3000
+        },
+        "jurisdiction": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Patent authority/country code or 'global' for papers."
+        },
+        "cpc_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "quality_tier": {
+          "type": "string",
+          "enum": ["gold", "silver", "bronze"]
+        }
+      }
+    }
+  }
+}

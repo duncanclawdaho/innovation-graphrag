@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://innovation-graphrag.local/schemas/provenance_event.schema.json",
+  "title": "ProvenanceEvent",
+  "description": "Traceability record for extracted statements/entities/relations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_name",
+    "source_uri",
+    "license",
+    "retrieved_at",
+    "extraction_model",
+    "extraction_version",
+    "source_span",
+    "confidence"
+  ],
+  "properties": {
+    "source_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "extraction_model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extraction_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_span": {
+      "$ref": "#/$defs/sourceSpan"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "$defs": {
+    "sourceSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["section", "char_start", "char_end"],
+      "properties": {
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "char_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "char_end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

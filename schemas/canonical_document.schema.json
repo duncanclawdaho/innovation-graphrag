@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://innovation-graphrag.local/schemas/canonical_document.schema.json",
+  "title": "CanonicalDocument",
+  "description": "Normalized paper/patent document payload used by ingestion and graph ETL.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "doc_id",
+    "doc_type",
+    "title",
+    "abstract",
+    "pub_date",
+    "language",
+    "source",
+    "identifiers",
+    "sections"
+  ],
+  "properties": {
+    "doc_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable internal document identifier."
+    },
+    "doc_type": {
+      "type": "string",
+      "enum": ["paper", "patent"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "abstract": {
+      "type": "string",
+      "default": ""
+    },
+    "pub_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$",
+      "description": "BCP-47-like language tag (e.g. en, en-US)."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Primary corpus source (publisher, registry, dump)."
+    },
+    "identifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "doi": {
+          "type": "string"
+        },
+        "pmid": {
+          "type": "string"
+        },
+        "arxiv": {
+          "type": "string"
+        },
+        "patent_publication": {
+          "type": "string"
+        },
+        "patent_application": {
+          "type": "string"
+        },
+        "patent_family": {
+          "type": "string"
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "description": "Patent claims; required when doc_type=patent.",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "doc_type": {
+            "const": "patent"
+          }
+        }
+      },
+      "then": {
+        "required": ["claims"],
+        "properties": {
+          "claims": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "doc_type": {
+            "const": "paper"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "claims": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["section_type", "text"],
+      "properties": {
+        "section_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page_end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "description": "Optional page range for the section in source pagination."
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim_no", "text", "independent"],
+      "properties": {
+        "claim_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independent": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
