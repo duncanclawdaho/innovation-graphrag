@@ -70,6 +70,17 @@ PYTHONPATH=src python -m innovation_graphrag.api.openalex_cli --filter "concepts
 
 By default, output is JSON Lines (one normalized work per line). Use `--pretty` for indented JSON objects.
 
+## API integration
+
+`POST /ingest/literature` now uses `OpenAlexClient` directly.
+
+- Incoming `query` is mapped to the OpenAlex filter expression `default.search:{query}`.
+- `max_results` is passed through to connector pagination limits.
+- The route keeps a stable response schema (`IngestResponse`) and reports:
+  - `status="accepted"` on successful fetch,
+  - `status="partial"` if some works were fetched before an error,
+  - `status="failed"` if fetch fails before any result.
+
 ## Notes
 
 - OpenAlex cursor pagination starts with `cursor="*"`.

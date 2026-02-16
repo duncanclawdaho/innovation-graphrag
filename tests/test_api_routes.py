@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
@@ -10,7 +11,9 @@ class TestApiRoutes(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.client = TestClient(app)
 
-    def test_ingest_literature_route_shape(self) -> None:
+    @patch("innovation_graphrag.api.services.OpenAlexClient")
+    def test_ingest_literature_route_shape(self, mock_openalex_client) -> None:
+        mock_openalex_client.return_value.iter_works.return_value = [object()] * 5
         response = self.client.post(
             "/ingest/literature",
             json={"query": "solid-state battery", "max_results": 5},

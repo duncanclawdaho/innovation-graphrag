@@ -6,13 +6,40 @@ from innovation_graphrag.api.models import (
     WhitespaceAnalysisRequest,
     WhitespaceAnalysisResponse,
 )
+from innovation_graphrag.ingestion.openalex import OpenAlexClient
 
 
 def ingest_literature_service(payload: LiteratureIngestRequest) -> IngestResponse:
+    client = OpenAlexClient()
+    filter_expr = f"default.search:{payload.query.strip()}"
+    ingested_count = 0
+
+    try:
+        for _ in client.iter_works(
+            filter_expr=filter_expr,
+            per_page=min(payload.max_results, 100),
+            max_results=payload.max_results,
+            select_fields=[
+                "id",
+                "display_name",
+                "doi",
+                "publication_year",
+                "cited_by_count",
+                "type",
+            ],
+        ):
+            ingested_count += 1
+    except Exception:
+        return IngestResponse(
+            source_type="literature",
+            status="partial" if ingested_count > 0 else "failed",
+            ingested_count=ingested_count,
+        )
+
     return IngestResponse(
         source_type="literature",
         status="accepted",
-        ingested_count=payload.max_results,
+        ingested_count=ingested_count,
     )
 
 
