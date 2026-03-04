@@ -1,0 +1,367 @@
+{
+  "run_id": "simple-v1-solid-state-battery-electrolytes-969c76853c",
+  "topic": "solid-state battery electrolytes",
+  "documents": [
+    {
+      "doc_id": "paper:openalex:w2587767928",
+      "doc_type": "paper",
+      "title": "Lithium battery chemistries enabled by solid-state electrolytes",
+      "abstract": "",
+      "pub_date": "2017-01-01",
+      "language": "en",
+      "source": "openalex",
+      "identifiers": {
+        "doi": "10.1038/natrevmats.2016.103"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Lithium battery chemistries enabled by solid-state electrolytes"
+        }
+      ]
+    },
+    {
+      "doc_id": "paper:openalex:w2197550433",
+      "doc_type": "paper",
+      "title": "Inorganic Solid-State Electrolytes for Lithium Batteries: Mechanisms and Properties Governing Ion Conduction",
+      "abstract": "",
+      "pub_date": "2015-01-01",
+      "language": "en",
+      "source": "openalex",
+      "identifiers": {
+        "doi": "10.1021/acs.chemrev.5b00563"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Inorganic Solid-State Electrolytes for Lithium Batteries: Mechanisms and Properties Governing Ion Conduction"
+        }
+      ]
+    },
+    {
+      "doc_id": "paper:openalex:w2969712750",
+      "doc_type": "paper",
+      "title": "Fundamentals of inorganic solid-state electrolytes for batteries",
+      "abstract": "",
+      "pub_date": "2019-01-01",
+      "language": "en",
+      "source": "openalex",
+      "identifiers": {
+        "doi": "10.1038/s41563-019-0431-3"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Fundamentals of inorganic solid-state electrolytes for batteries"
+        }
+      ]
+    },
+    {
+      "doc_id": "paper:openalex:w3005210566",
+      "doc_type": "paper",
+      "title": "Designing solid-state electrolytes for safe, energy-dense batteries",
+      "abstract": "",
+      "pub_date": "2020-01-01",
+      "language": "en",
+      "source": "openalex",
+      "identifiers": {
+        "doi": "10.1038/s41578-019-0165-5"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Designing solid-state electrolytes for safe, energy-dense batteries"
+        }
+      ]
+    },
+    {
+      "doc_id": "paper:openalex:w2312874713",
+      "doc_type": "paper",
+      "title": "The state of understanding of the lithium-ion-battery graphite solid electrolyte interphase (SEI) and its relationship to formation cycling",
+      "abstract": "",
+      "pub_date": "2016-01-01",
+      "language": "en",
+      "source": "openalex",
+      "identifiers": {
+        "doi": "10.1016/j.carbon.2016.04.008"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "The state of understanding of the lithium-ion-battery graphite solid electrolyte interphase (SEI) and its relationship to formation cycling"
+        }
+      ]
+    },
+    {
+      "doc_id": "paper:openalex:w2100061873",
+      "doc_type": "paper",
+      "title": "Electrolytes for solid-state lithium rechargeable batteries: recent advances and perspectives",
+      "abstract": "",
+      "pub_date": "2011-01-01",
+      "language": "en",
+      "source": "openalex",
+      "identifiers": {
+        "doi": "10.1039/c0cs00081g"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Electrolytes for solid-state lithium rechargeable batteries: recent advances and perspectives"
+        }
+      ]
+    },
+    {
+      "doc_id": "paper:openalex:w2991243995",
+      "doc_type": "paper",
+      "title": "Approaching Practically Accessible Solid-State Batteries: Stability Issues Related to Solid Electrolytes and Interfaces",
+      "abstract": "",
+      "pub_date": "2019-01-01",
+      "language": "en",
+      "source": "openalex",
+      "identifiers": {
+        "doi": "10.1021/acs.chemrev.9b00268"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Approaching Practically Accessible Solid-State Batteries: Stability Issues Related to Solid Electrolytes and Interfaces"
+        }
+      ]
+    },
+    {
+      "doc_id": "paper:openalex:w2781415225",
+      "doc_type": "paper",
+      "title": "PEO/garnet composite electrolytes for solid-state lithium batteries: From \u201cceramic-in-polymer\u201d to \u201cpolymer-in-ceramic\u201d",
+      "abstract": "",
+      "pub_date": "2017-01-01",
+      "language": "en",
+      "source": "openalex",
+      "identifiers": {
+        "doi": "10.1016/j.nanoen.2017.12.037"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "PEO/garnet composite electrolytes for solid-state lithium batteries: From \u201cceramic-in-polymer\u201d to \u201cpolymer-in-ceramic\u201d"
+        }
+      ]
+    },
+    {
+      "doc_id": "paper:openalex:w2796963093",
+      "doc_type": "paper",
+      "title": "Review on solid electrolytes for all-solid-state lithium-ion batteries",
+      "abstract": "",
+      "pub_date": "2018-01-01",
+      "language": "en",
+      "source": "openalex",
+      "identifiers": {
+        "doi": "10.1016/j.jpowsour.2018.04.022"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Review on solid electrolytes for all-solid-state lithium-ion batteries"
+        }
+      ]
+    },
+    {
+      "doc_id": "paper:openalex:w3038591351",
+      "doc_type": "paper",
+      "title": "Interfaces and Interphases in All-Solid-State Batteries with Inorganic Solid Electrolytes",
+      "abstract": "",
+      "pub_date": "2020-01-01",
+      "language": "en",
+      "source": "openalex",
+      "identifiers": {
+        "doi": "10.1021/acs.chemrev.0c00101"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Interfaces and Interphases in All-Solid-State Batteries with Inorganic Solid Electrolytes"
+        }
+      ]
+    },
+    {
+      "doc_id": "paper:openalex:w2792592857",
+      "doc_type": "paper",
+      "title": "Promises, Challenges, and Recent Progress of Inorganic Solid\u2010State Electrolytes for All\u2010Solid\u2010State Lithium Batteries",
+      "abstract": "",
+      "pub_date": "2018-01-01",
+      "language": "en",
+      "source": "openalex",
+      "identifiers": {
+        "doi": "10.1002/adma.201705702"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Promises, Challenges, and Recent Progress of Inorganic Solid\u2010State Electrolytes for All\u2010Solid\u2010State Lithium Batteries"
+        }
+      ]
+    },
+    {
+      "doc_id": "paper:openalex:w2793025334",
+      "doc_type": "paper",
+      "title": "Recent Progress of the Solid\u2010State Electrolytes for High\u2010Energy Metal\u2010Based Batteries",
+      "abstract": "",
+      "pub_date": "2018-01-01",
+      "language": "en",
+      "source": "openalex",
+      "identifiers": {
+        "doi": "10.1002/aenm.201702657"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Recent Progress of the Solid\u2010State Electrolytes for High\u2010Energy Metal\u2010Based Batteries"
+        }
+      ]
+    },
+    {
+      "doc_id": "patent:us20230210001a1",
+      "doc_type": "patent",
+      "title": "Sulfide solid electrolyte composition for lithium batteries",
+      "abstract": "Solid electrolyte formulation for solid-state battery electrolytes.",
+      "pub_date": "2023-07-06",
+      "language": "en",
+      "source": "prior-art",
+      "identifiers": {
+        "patent_publication": "US20230210001A1"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Sulfide solid electrolyte composition for lithium batteries"
+        }
+      ],
+      "claims": [
+        {
+          "claim_no": 1,
+          "text": "A sulfide-based solid electrolyte comprising Li, P, and S with conductivity above 1 mS/cm.",
+          "independent": true
+        }
+      ]
+    },
+    {
+      "doc_id": "patent:wo2023187654a1",
+      "doc_type": "patent",
+      "title": "Garnet-type oxide electrolyte and interfacial stabilization",
+      "abstract": "Interface stabilization in solid-state battery electrolytes cells.",
+      "pub_date": "2023-10-05",
+      "language": "en",
+      "source": "prior-art",
+      "identifiers": {
+        "patent_publication": "WO2023187654A1"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Garnet-type oxide electrolyte and interfacial stabilization"
+        }
+      ],
+      "claims": [
+        {
+          "claim_no": 1,
+          "text": "A garnet oxide electrolyte layer with dopant concentration between 0.1 and 5 mol%.",
+          "independent": true
+        }
+      ]
+    },
+    {
+      "doc_id": "patent:ep4211009a1",
+      "doc_type": "patent",
+      "title": "Polymer-ceramic composite separator-electrolyte",
+      "abstract": "Composite membrane relevant to solid-state battery electrolytes.",
+      "pub_date": "2024-01-17",
+      "language": "en",
+      "source": "prior-art",
+      "identifiers": {
+        "patent_publication": "EP4211009A1"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Polymer-ceramic composite separator-electrolyte"
+        }
+      ],
+      "claims": [
+        {
+          "claim_no": 1,
+          "text": "A composite membrane containing polymer host and ceramic filler with ionic conductivity at room temperature.",
+          "independent": true
+        }
+      ]
+    },
+    {
+      "doc_id": "patent:us20240155678a1",
+      "doc_type": "patent",
+      "title": "Halide electrolyte processing for moisture-stable solid-state cells",
+      "abstract": "Moisture stability methods for solid-state battery electrolytes.",
+      "pub_date": "2024-05-09",
+      "language": "en",
+      "source": "prior-art",
+      "identifiers": {
+        "patent_publication": "US20240155678A1"
+      },
+      "sections": [
+        {
+          "section_type": "title",
+          "text": "Halide electrolyte processing for moisture-stable solid-state cells"
+        }
+      ],
+      "claims": [
+        {
+          "claim_no": 1,
+          "text": "A halide electrolyte powder treatment reducing hydrolysis by at least 20%.",
+          "independent": true
+        }
+      ]
+    }
+  ],
+  "provenance": [
+    {
+      "source_name": "openalex",
+      "source_uri": "https://api.openalex.org/works",
+      "license": "CC0",
+      "retrieved_at": "2026-02-15T21:01:17.735484+00:00",
+      "extraction_model": "deterministic-parser",
+      "extraction_version": "v0.1",
+      "source_span": {
+        "section": "document",
+        "char_start": 0,
+        "char_end": 0
+      },
+      "confidence": 1.0
+    },
+    {
+      "source_name": "prior-art",
+      "source_uri": "https://example.invalid/prior-art",
+      "license": "unknown",
+      "retrieved_at": "2026-02-15T21:01:17.735561+00:00",
+      "extraction_model": "deterministic-parser",
+      "extraction_version": "v0.1",
+      "source_span": {
+        "section": "document",
+        "char_start": 0,
+        "char_end": 0
+      },
+      "confidence": 1.0
+    }
+  ],
+  "score_payload": {
+    "signals": {
+      "science_momentum": 1.0,
+      "patent_crowding": 0.3333,
+      "translation_gap": 0.6667,
+      "feasibility": 0.62,
+      "risk": 0.35
+    },
+    "result": {
+      "raw_score": 0.421515,
+      "normalized_score": 0.7468318181818181,
+      "priority": "high"
+    },
+    "computed_at": "2026-02-15T21:01:17.735802+00:00"
+  }
+}

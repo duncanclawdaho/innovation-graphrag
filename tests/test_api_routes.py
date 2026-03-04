@@ -1,5 +1,6 @@
 import unittest
 from unittest.mock import patch
+import unittest.mock
 
 from fastapi.testclient import TestClient
 
@@ -13,14 +14,23 @@ class TestApiRoutes(unittest.TestCase):
 
     @patch("innovation_graphrag.api.services.OpenAlexClient")
     def test_ingest_literature_route_shape(self, mock_openalex_client) -> None:
-        mock_openalex_client.return_value.iter_works.return_value = [object()] * 5
+        mock_work = unittest.mock.MagicMock()
+        mock_work.id = "W1"
+        mock_work.title = "T1"
+        mock_work.abstract_inverted_index = None
+        mock_work.authorships = []
+        mock_work.concepts = []
+        mock_work.publication_year = 2024
+        mock_work.doi = None
+        
+        mock_openalex_client.return_value.iter_works.return_value = [mock_work] * 5
         response = self.client.post(
             "/ingest/literature",
             json={"query": "solid-state battery", "max_results": 5},
         )
         self.assertEqual(response.status_code, 200)
         body = response.json()
-        self.assertEqual(body["source_type"], "literature")
+        self.assertEqual(body["source_type"], "literature:openalex")
         self.assertEqual(body["status"], "accepted")
         self.assertIn("ingested_count", body)
 

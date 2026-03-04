@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from typing import Any, Iterator, Mapping, Sequence
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -16,6 +16,33 @@ class OpenAlexError(RuntimeError):
 
 
 @dataclass(frozen=True)
+class OpenAlexAuthor:
+    id: str
+    display_name: str
+    orcid: str | None = None
+
+@dataclass(frozen=True)
+class OpenAlexInstitution:
+    id: str
+    display_name: str
+    country_code: str | None = None
+    type: str | None = None
+
+@dataclass(frozen=True)
+class OpenAlexAuthorship:
+    author: OpenAlexAuthor
+    institutions: list[OpenAlexInstitution]
+    is_corresponding: bool = False
+
+@dataclass(frozen=True)
+class OpenAlexConcept:
+    id: str
+    display_name: str
+    score: float
+    level: int
+    wikidata: str | None = None
+
+@dataclass(frozen=True)
 class OpenAlexWork:
     """Minimal normalized representation of an OpenAlex work."""
 
@@ -25,6 +52,10 @@ class OpenAlexWork:
     publication_year: int | None
     cited_by_count: int
     work_type: str | None
+    abstract_inverted_index: dict[str, list[int]] | None = None
+    authorships: list[OpenAlexAuthorship] = field(default_factory=list)
+    concepts: list[OpenAlexConcept] = field(default_factory=list)
+    primary_location: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -179,6 +210,57 @@ def normalize_work(raw_work: Mapping[str, Any]) -> OpenAlexWork:
     cited_by_count = _as_int_or_zero(raw_work.get("cited_by_count"))
     work_type = _as_str_or_none(raw_work.get("type"))
 
+    # Extract abstract if available (OpenAlex stores inverted index)
+    abstract_index = raw_work.get("abstract_inverted_index")
+
+    # Extract Authors & Institutions
+    authorships = []
+    for authorship in raw_work.get("authorships", []):
+        author_data = authorship.get("author", {})
+        inst_data_list = authorship.get("institutions", [])
+        
+        # Guard against malformed author data
+        if not author_data.get("id") or not author_data.get("display_name"):
+            continue
+
+        author = OpenAlexAuthor(
+            id=_as_str(author_data.get("id")),
+            display_name=_as_str(author_data.get("display_name")),
+            orcid=_as_str_or_none(author_data.get("orcid")),
+        )
+        
+        institutions = []
+        for inst in inst_data_list:
+            institutions.append(
+                OpenAlexInstitution(
+                    id=_as_str(inst.get("id")),
+                    display_name=_as_str(inst.get("display_name")),
+                    country_code=_as_str_or_none(inst.get("country_code")),
+                    type=_as_str_or_none(inst.get("type")),
+                )
+            )
+        
+        authorships.append(
+            OpenAlexAuthorship(
+                author=author,
+                institutions=institutions,
+                is_corresponding=authorship.get("is_corresponding", False)
+            )
+        )
+
+    # Extract Concepts
+    concepts = []
+    for concept in raw_work.get("concepts", []):
+        concepts.append(
+            OpenAlexConcept(
+                id=_as_str(concept.get("id")),
+                display_name=_as_str(concept.get("display_name")),
+                score=float(concept.get("score", 0.0)),
+                level=int(concept.get("level", 0)),
+                wikidata=_as_str_or_none(concept.get("wikidata")),
+            )
+        )
+
     return OpenAlexWork(
         id=work_id,
         title=title,
@@ -186,6 +268,10 @@ def normalize_work(raw_work: Mapping[str, Any]) -> OpenAlexWork:
         publication_year=publication_year,
         cited_by_count=cited_by_count,
         work_type=work_type,
+        abstract_inverted_index=abstract_index,
+        authorships=authorships,
+        concepts=concepts,
+        primary_location=raw_work.get("primary_location"),
     )
 
 

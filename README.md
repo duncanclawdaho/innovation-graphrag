@@ -4,12 +4,15 @@ Minimal bootstrap implementation for ingestion, extraction, retrieval, and analy
 
 ## Project layout
 - `src/innovation_graphrag/ingestion` – source ingestion + OpenAlex connector (`docs/OPENALEX_CONNECTOR.md`)
-- `src/innovation_graphrag/extraction` – structured fact extraction stub
+- `src/innovation_graphrag/extraction` – structured fact extraction + provenance objects
+- `src/innovation_graphrag/storage` – simple upsert adapters for canonical docs
 - `src/innovation_graphrag/retrieval` – hybrid retrieval stub
 - `src/innovation_graphrag/analysis` – whitespace scoring logic
 - `src/innovation_graphrag/api/app.py` – FastAPI app
 
-## Run locally
+Parser pipeline notes: `docs/PARSER_PIPELINE.md`
+
+## Run locally (Python)
 
 ```bash
 cd /home/aljo/.openclaw/workspace/repos/innovation-graphrag
@@ -18,6 +21,24 @@ source .venv/bin/activate
 make install
 make run
 ```
+
+## Run locally (Docker Compose unified stack)
+
+```bash
+cd /home/aljo/.openclaw/workspace/repos/innovation-graphrag
+cp .env.example .env
+docker compose up -d --build
+bash scripts/check_stack.sh
+```
+
+This starts `postgres`, `neo4j`, and `api` in one compose network.
+
+- API: `http://localhost:8000`
+- API docs: `http://localhost:8000/docs`
+- Postgres: `localhost:5432`
+- Neo4j: `http://localhost:7474`
+
+See `docs/LOCAL_STACK.md` for troubleshooting and optional Qdrant profile.
 
 Run tests:
 
@@ -28,7 +49,13 @@ make test
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
+Quality artifacts:
+- `docs/TEST_MATRIX.md`
+- `docs/TEST_GAP_REPORT.md`
+
 API docs: `http://localhost:8000/docs`
+
+`POST /ingest/literature` is backed by the real OpenAlex connector (see `docs/OPENALEX_CONNECTOR.md`).
 
 ## Endpoints
 - `GET /health`
